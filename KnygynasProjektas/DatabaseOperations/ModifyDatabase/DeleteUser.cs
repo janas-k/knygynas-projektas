@@ -1,11 +1,13 @@
 using System.Data.SQLite;
+using System.Xml.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 public class DeleteUser : ModifyDatabase
 {
     private int _idToRemove;
     public DeleteUser(int id)
     {
-        _SQLQuery = "DELETE FROM vartotojai Where id = @id";
+        _SQLQuery = "DELETE FROM vartotojai WHERE id = @id";
         _idToRemove = id;
     }
 

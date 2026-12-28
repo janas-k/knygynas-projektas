@@ -30,7 +30,7 @@ public static class LoginProcess
     {
         CheckLoginInfo checkLogin = new CheckLoginInfo(username, password);
 
-        List<UsernamePassword> userList = checkLogin.Read();
+        List<UserInfo> userList = checkLogin.Read();
 
         if (userList.Count == 0)
             return "Tokio vartotojo nėra";

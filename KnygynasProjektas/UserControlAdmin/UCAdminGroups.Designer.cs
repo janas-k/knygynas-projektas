@@ -28,114 +28,118 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            button5 = new Button();
-            button4 = new Button();
-            textBoxGroupName = new TextBox();
-            button3 = new Button();
-            button2 = new Button();
-            button1 = new Button();
-            textBox1 = new TextBox();
+            removeUserButton = new Button();
+            deleteGroupButton = new Button();
+            createGroupButton = new Button();
+            groupsDataGridView = new DataGridView();
+            groupUsersDataGridView = new DataGridView();
+            addUserToGroupButton = new Button();
+            ((System.ComponentModel.ISupportInitialize)groupsDataGridView).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)groupUsersDataGridView).BeginInit();
             SuspendLayout();
             // 
-            // label1
+            // removeUserButton
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(423, 82);
-            label1.Name = "label1";
-            label1.Size = new Size(137, 28);
-            label1.TabIndex = 0;
-            label1.Text = "group control";
+            removeUserButton.Location = new Point(679, 412);
+            removeUserButton.Name = "removeUserButton";
+            removeUserButton.Size = new Size(188, 64);
+            removeUserButton.TabIndex = 23;
+            removeUserButton.Text = "Pašalinti vartotoją iš grupės";
+            removeUserButton.UseVisualStyleBackColor = true;
+            removeUserButton.Click += removeUserButton_Click;
             // 
-            // button5
+            // deleteGroupButton
             // 
-            button5.Location = new Point(438, 433);
-            button5.Name = "button5";
-            button5.Size = new Size(94, 29);
-            button5.TabIndex = 23;
-            button5.Text = "delete";
-            button5.UseVisualStyleBackColor = true;
+            deleteGroupButton.Location = new Point(121, 395);
+            deleteGroupButton.Name = "deleteGroupButton";
+            deleteGroupButton.Size = new Size(202, 46);
+            deleteGroupButton.TabIndex = 20;
+            deleteGroupButton.Text = "Pašalinti grupę";
+            deleteGroupButton.UseVisualStyleBackColor = true;
+            deleteGroupButton.Click += deleteGroupButton_Click;
             // 
-            // button4
+            // createGroupButton
             // 
-            button4.Location = new Point(438, 368);
-            button4.Name = "button4";
-            button4.Size = new Size(94, 44);
-            button4.TabIndex = 22;
-            button4.Text = "add";
-            button4.UseVisualStyleBackColor = true;
+            createGroupButton.Location = new Point(121, 331);
+            createGroupButton.Name = "createGroupButton";
+            createGroupButton.Size = new Size(202, 46);
+            createGroupButton.TabIndex = 19;
+            createGroupButton.Text = "Sukurti naują grupę";
+            createGroupButton.UseVisualStyleBackColor = true;
+            createGroupButton.Click += createGroupButton_Click;
             // 
-            // textBoxGroupName
+            // groupsDataGridView
             // 
-            textBoxGroupName.Location = new Point(409, 138);
-            textBoxGroupName.Name = "textBoxGroupName";
-            textBoxGroupName.Size = new Size(125, 34);
-            textBoxGroupName.TabIndex = 21;
+            groupsDataGridView.AllowUserToAddRows = false;
+            groupsDataGridView.AllowUserToDeleteRows = false;
+            groupsDataGridView.AllowUserToResizeRows = false;
+            groupsDataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            groupsDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            groupsDataGridView.Location = new Point(57, 110);
+            groupsDataGridView.MultiSelect = false;
+            groupsDataGridView.Name = "groupsDataGridView";
+            groupsDataGridView.ReadOnly = true;
+            groupsDataGridView.RowHeadersVisible = false;
+            groupsDataGridView.RowHeadersWidth = 51;
+            groupsDataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            groupsDataGridView.Size = new Size(408, 188);
+            groupsDataGridView.TabIndex = 26;
+            groupsDataGridView.CellClick += groupsDataGridView_CellClick;
+            groupsDataGridView.DataBindingComplete += groupsDataGridView_DataBindingComplete;
             // 
-            // button3
+            // groupUsersDataGridView
             // 
-            button3.Location = new Point(440, 286);
-            button3.Name = "button3";
-            button3.Size = new Size(94, 46);
-            button3.TabIndex = 20;
-            button3.Text = "delete";
-            button3.UseVisualStyleBackColor = true;
+            groupUsersDataGridView.AllowUserToAddRows = false;
+            groupUsersDataGridView.AllowUserToDeleteRows = false;
+            groupUsersDataGridView.AllowUserToResizeRows = false;
+            groupUsersDataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            groupUsersDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            groupUsersDataGridView.Location = new Point(595, 110);
+            groupUsersDataGridView.MultiSelect = false;
+            groupUsersDataGridView.Name = "groupUsersDataGridView";
+            groupUsersDataGridView.ReadOnly = true;
+            groupUsersDataGridView.RowHeadersVisible = false;
+            groupUsersDataGridView.RowHeadersWidth = 51;
+            groupUsersDataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            groupUsersDataGridView.Size = new Size(335, 188);
+            groupUsersDataGridView.TabIndex = 27;
+            groupUsersDataGridView.DataBindingComplete += groupUsersDataGridView_DataBindingComplete;
             // 
-            // button2
+            // addUserToGroupButton
             // 
-            button2.Location = new Point(440, 207);
-            button2.Name = "button2";
-            button2.Size = new Size(94, 43);
-            button2.TabIndex = 19;
-            button2.Text = "create";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // button1
-            // 
-            button1.Location = new Point(581, 201);
-            button1.Name = "button1";
-            button1.Size = new Size(94, 49);
-            button1.TabIndex = 18;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(567, 138);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(125, 34);
-            textBox1.TabIndex = 17;
+            addUserToGroupButton.Location = new Point(679, 322);
+            addUserToGroupButton.Name = "addUserToGroupButton";
+            addUserToGroupButton.Size = new Size(188, 64);
+            addUserToGroupButton.TabIndex = 31;
+            addUserToGroupButton.Text = "Pridėti vartotoją į grupę";
+            addUserToGroupButton.UseVisualStyleBackColor = true;
+            addUserToGroupButton.Click += addUserToGroupButton_Click;
             // 
             // UCAdminGroups
             // 
             AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(button5);
-            Controls.Add(button4);
-            Controls.Add(textBoxGroupName);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(textBox1);
-            Controls.Add(label1);
+            Controls.Add(addUserToGroupButton);
+            Controls.Add(groupUsersDataGridView);
+            Controls.Add(groupsDataGridView);
+            Controls.Add(removeUserButton);
+            Controls.Add(deleteGroupButton);
+            Controls.Add(createGroupButton);
             Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
             Name = "UCAdminGroups";
             Size = new Size(1100, 600);
-            Load += UCAdminGroups_Load;
+            ((System.ComponentModel.ISupportInitialize)groupsDataGridView).EndInit();
+            ((System.ComponentModel.ISupportInitialize)groupUsersDataGridView).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
-
-        private Label label1;
-        private Button button5;
-        private Button button4;
-        private TextBox textBoxGroupName;
-        private Button button3;
-        private Button button2;
-        private Button button1;
-        private TextBox textBox1;
+        private Button removeUserButton;
+        private Button deleteGroupButton;
+        private Button createGroupButton;
+        private DataGridView groupsDataGridView;
+        private DataGridView groupUsersDataGridView;
+        private Button addUserToGroupButton;
     }
 }

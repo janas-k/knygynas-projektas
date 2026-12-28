@@ -28,116 +28,79 @@
         /// </summary>
         private void InitializeComponent()
         {
-            insertNewUserButton = new Button();
-            label1 = new Label();
-            insertUserTypeComboBox = new ComboBox();
-            insertPasswordLabel = new Label();
-            insertPasswordText = new TextBox();
-            insertUsernameLabel = new Label();
-            insertUsernameText = new TextBox();
-            dataGridView1 = new DataGridView();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            usersDataGridView = new DataGridView();
+            newUserButton = new Button();
+            deleteButton = new Button();
+            editUserbutton = new Button();
+            ((System.ComponentModel.ISupportInitialize)usersDataGridView).BeginInit();
             SuspendLayout();
             // 
-            // insertNewUserButton
+            // usersDataGridView
             // 
-            insertNewUserButton.Location = new Point(452, 351);
-            insertNewUserButton.Name = "insertNewUserButton";
-            insertNewUserButton.Size = new Size(266, 58);
-            insertNewUserButton.TabIndex = 18;
-            insertNewUserButton.Text = "Išsaugoti";
-            insertNewUserButton.UseVisualStyleBackColor = true;
-            insertNewUserButton.Click += insertNewUserButton_Click;
+            usersDataGridView.AllowUserToResizeRows = false;
+            usersDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            usersDataGridView.Location = new Point(143, 60);
+            usersDataGridView.MultiSelect = false;
+            usersDataGridView.Name = "usersDataGridView";
+            usersDataGridView.ReadOnly = true;
+            usersDataGridView.RowHeadersVisible = false;
+            usersDataGridView.RowHeadersWidth = 51;
+            usersDataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            usersDataGridView.Size = new Size(875, 280);
+            usersDataGridView.TabIndex = 23;
+            usersDataGridView.TabStop = false;
+            usersDataGridView.DataBindingComplete += usersDataGridView_DataBindingComplete;
             // 
-            // label1
+            // newUserButton
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(448, 232);
-            label1.Name = "label1";
-            label1.Size = new Size(146, 28);
-            label1.TabIndex = 17;
-            label1.Text = "Vartotojo tipas";
+            newUserButton.Location = new Point(816, 376);
+            newUserButton.Name = "newUserButton";
+            newUserButton.Size = new Size(202, 68);
+            newUserButton.TabIndex = 24;
+            newUserButton.Text = "Sukurti naują vartotoją";
+            newUserButton.UseVisualStyleBackColor = true;
+            newUserButton.Click += newUserButton_Click;
             // 
-            // insertUserTypeComboBox
+            // deleteButton
             // 
-            insertUserTypeComboBox.FormattingEnabled = true;
-            insertUserTypeComboBox.Items.AddRange(new object[] { "Klientas", "Vadybininkas", "Administratorius" });
-            insertUserTypeComboBox.Location = new Point(448, 274);
-            insertUserTypeComboBox.Name = "insertUserTypeComboBox";
-            insertUserTypeComboBox.Size = new Size(253, 36);
-            insertUserTypeComboBox.TabIndex = 16;
+            deleteButton.Location = new Point(360, 376);
+            deleteButton.Name = "deleteButton";
+            deleteButton.Size = new Size(202, 68);
+            deleteButton.TabIndex = 25;
+            deleteButton.Text = "Pašalinti vartotoją";
+            deleteButton.UseVisualStyleBackColor = true;
+            deleteButton.Click += deleteButton_Click;
             // 
-            // insertPasswordLabel
+            // editUserbutton
             // 
-            insertPasswordLabel.AutoSize = true;
-            insertPasswordLabel.Location = new Point(447, 145);
-            insertPasswordLabel.Name = "insertPasswordLabel";
-            insertPasswordLabel.Size = new Size(114, 28);
-            insertPasswordLabel.TabIndex = 15;
-            insertPasswordLabel.Text = "Slaptažodis";
-            // 
-            // insertPasswordText
-            // 
-            insertPasswordText.Location = new Point(448, 186);
-            insertPasswordText.Name = "insertPasswordText";
-            insertPasswordText.Size = new Size(252, 34);
-            insertPasswordText.TabIndex = 14;
-            // 
-            // insertUsernameLabel
-            // 
-            insertUsernameLabel.AutoSize = true;
-            insertUsernameLabel.Location = new Point(447, 49);
-            insertUsernameLabel.Name = "insertUsernameLabel";
-            insertUsernameLabel.Size = new Size(72, 28);
-            insertUsernameLabel.TabIndex = 13;
-            insertUsernameLabel.Text = "Vardas";
-            // 
-            // insertUsernameText
-            // 
-            insertUsernameText.Location = new Point(448, 90);
-            insertUsernameText.Name = "insertUsernameText";
-            insertUsernameText.Size = new Size(252, 34);
-            insertUsernameText.TabIndex = 12;
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(795, 122);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(300, 188);
-            dataGridView1.TabIndex = 23;
+            editUserbutton.Location = new Point(143, 376);
+            editUserbutton.Name = "editUserbutton";
+            editUserbutton.Size = new Size(202, 68);
+            editUserbutton.TabIndex = 26;
+            editUserbutton.Text = "Redaguoti vartotojo duomenis";
+            editUserbutton.UseVisualStyleBackColor = true;
+            editUserbutton.Click += editUserButton_Click;
             // 
             // UCAdminUsers
             // 
             AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(dataGridView1);
-            Controls.Add(insertNewUserButton);
-            Controls.Add(label1);
-            Controls.Add(insertUserTypeComboBox);
-            Controls.Add(insertPasswordLabel);
-            Controls.Add(insertPasswordText);
-            Controls.Add(insertUsernameLabel);
-            Controls.Add(insertUsernameText);
+            Controls.Add(editUserbutton);
+            Controls.Add(deleteButton);
+            Controls.Add(newUserButton);
+            Controls.Add(usersDataGridView);
             Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
             Name = "UCAdminUsers";
             Size = new Size(1150, 500);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)usersDataGridView).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
-
-        private Button insertNewUserButton;
-        private Label label1;
-        private ComboBox insertUserTypeComboBox;
-        private Label insertPasswordLabel;
-        private TextBox insertPasswordText;
-        private Label insertUsernameLabel;
-        private TextBox insertUsernameText;
-        private DataGridView dataGridView1;
+        private DataGridView usersDataGridView;
+        private Button newUserButton;
+        private Button deleteButton;
+        private Button editUserbutton;
     }
 }

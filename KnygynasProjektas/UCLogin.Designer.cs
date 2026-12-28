@@ -74,9 +74,9 @@
             usernameLabel.AutoSize = true;
             usernameLabel.Location = new Point(407, 236);
             usernameLabel.Name = "usernameLabel";
-            usernameLabel.Size = new Size(192, 28);
+            usernameLabel.Size = new Size(190, 28);
             usernameLabel.TabIndex = 5;
-            usernameLabel.Text = "Prisijungimo Vardas";
+            usernameLabel.Text = "Prisijungimo vardas";
             // 
             // UCLogin
             // 

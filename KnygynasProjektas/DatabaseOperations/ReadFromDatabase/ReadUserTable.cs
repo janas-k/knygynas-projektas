@@ -1,4 +1,6 @@
+using System.Data;
 using System.Data.SQLite;
+using static System.ComponentModel.Design.ObjectSelectorEditor;
 
 public class ReadUserTable : ReadFromDatabase<UserInfo>
 {
@@ -9,28 +11,28 @@ public class ReadUserTable : ReadFromDatabase<UserInfo>
 
     protected override List<UserInfo> ReadData(SQLiteCommand command)
     {
-
-        using (SQLiteDataReader MyReader = command.ExecuteReader())
+        try
         {
-            while (MyReader.Read())
+            using (SQLiteDataReader MyReader = command.ExecuteReader())
             {
-                UserInfo user = new UserInfo();
+                while (MyReader.Read())
+                {
+                    UserInfo user = new UserInfo();
 
-                user.ID = MyReader.GetInt32(0);
-                user.UserName = MyReader.GetString(1);
-                user.UserType = MyReader.GetString(3);
+                    user.ID = MyReader.GetInt32(0);
+                    user.UserName = MyReader.GetString(1);
+                    user.UserType = MyReader.GetString(3);
+                    user.Group = MyReader["grupe"] == DBNull.Value ? "" : MyReader["grupe"].ToString();
 
-                _dataFromDB.Add(user);
+                    _dataFromDB.Add(user);
+                }
+
+                return _dataFromDB;
             }
-
-            return _dataFromDB;
+        }
+        catch (Exception ex)
+        {
+            return null;
         }
     }
-}
-
-public class UserInfo
-{
-    public int ID { get; set; }
-    public string UserName { get; set; }
-    public string UserType { get; set; }
 }

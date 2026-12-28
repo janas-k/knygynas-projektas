@@ -36,12 +36,15 @@ namespace KnygynasProjektas
         {
             HideAllWindows();
             ucAdminUsers1.Show();
+            ucAdminUsers1.RefreshUserTable();
         }
 
         private void groupRadioButton_CheckedChanged(object sender, EventArgs e)
         {
             HideAllWindows();
             ucAdminGroups1.Show();
+            ucAdminGroups1.RefreshGroupTable();
+            ucAdminGroups1.RefreshGroupUsersTable(null);
         }
 
         private void storeControlRadioButton_CheckedChanged(object sender, EventArgs e)

@@ -1,6 +1,6 @@
 using System.Data.SQLite;
 
-public class CheckLoginInfo : ReadFromDatabase<UsernamePassword>
+public class CheckLoginInfo : ReadFromDatabase<UserInfo>
 {
     private string _username;
     public CheckLoginInfo(string username, string password)
@@ -9,30 +9,31 @@ public class CheckLoginInfo : ReadFromDatabase<UsernamePassword>
         _SQLQuery = $"SELECT * FROM vartotojai WHERE username = @UsernameParam";
     }
 
-    protected override List<UsernamePassword> ReadData(SQLiteCommand command)
+    protected override List<UserInfo> ReadData(SQLiteCommand command)
     {
         command.Parameters.AddWithValue("@UsernameParam", _username);
-        using (SQLiteDataReader MyReader = command.ExecuteReader())
+
+        try
         {
-            while (MyReader.Read())
+            using (SQLiteDataReader MyReader = command.ExecuteReader())
             {
-                UsernamePassword user = new UsernamePassword();
+                while (MyReader.Read())
+                {
+                    UserInfo user = new UserInfo();
 
-                user.Username = MyReader.GetString(1);
-                user.Password = MyReader.GetString(2);
-                user.UserType = MyReader.GetString(3);
+                    user.UserName = MyReader.GetString(1);
+                    user.Password = MyReader.GetString(2);
+                    user.UserType = MyReader.GetString(3);
 
-                _dataFromDB.Add(user);
+                    _dataFromDB.Add(user);
+                }
+
+                return _dataFromDB;
             }
-
-            return _dataFromDB;
+        }
+        catch (Exception ex)
+        {
+            return null;
         }
     }
-}
-
-public class UsernamePassword
-{
-    public string Username { get; set; }
-    public string Password { get; set; }
-    public string UserType { get; set; }
 }
