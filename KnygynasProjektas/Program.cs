@@ -24,26 +24,6 @@ namespace KnygynasProjektas
 }
 
 
-public static class LoginProcess
-{
-    public static string Check(string username, string password, string connection)
-    {
-        CheckLoginInfo checkLogin = new CheckLoginInfo(username, password);
-
-        List<UserInfo> userList = checkLogin.Read();
-
-        if (userList.Count == 0)
-            return "Tokio vartotojo nėra";
-        else
-        {
-            if (userList[0].Password == password)
-                return userList[0].UserType;   // Administratorius / Vadybininkas / Klientas
-            else
-                return "Neteisingas slaptažodis";
-        }
-    }
-}
-
 public static class DBFile
 {
     public static string ConnectionString { get; private set; } = @"Data Source = C:\Sync\VIKO_VStudio\OOP_PR\vartotojai.db;FailIfMissing = True";
@@ -53,4 +33,3 @@ public static class DBFile
         ConnectionString = "new";
     }
 }
-

@@ -23,7 +23,7 @@ public class SelectUsersNotInGroup : ReadFromDatabase<UserInfo>
                     user.ID = MyReader.GetInt32(0);
                     user.UserName = MyReader.GetString(1);
                     user.UserType = MyReader.GetString(3);
-                    user.Group = MyReader["grupe"] == DBNull.Value ? "" : MyReader["grupe"].ToString();
+                    user.Group = MyReader["grupe"] == DBNull.Value ? null : MyReader["grupe"].ToString();
 
                     _dataFromDB.Add(user);
                 }

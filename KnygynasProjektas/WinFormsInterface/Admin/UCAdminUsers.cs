@@ -24,7 +24,7 @@ namespace KnygynasProjektas
             List<UserInfo> usersFromTable = users.Read();
 
             usersDataGridView.DataSource = usersFromTable;
-            usersDataGridView.Columns[1].Visible = false;   // no password in table
+            //usersDataGridView.Columns[1].Visible = false;   // no password in table
 
         }
 
@@ -51,7 +51,7 @@ namespace KnygynasProjektas
             {
                 string? selectedUserIDString = usersDataGridView.SelectedRows[0].Cells[0].Value.ToString();
                 int selectedUserID = Convert.ToInt32(selectedUserIDString);
-                
+
                 DeleteUser userToDelete = new DeleteUser(selectedUserID);
                 userToDelete.Execute();
 

@@ -23,8 +23,13 @@ namespace KnygynasProjektas
             UserInfo newUser = new UserInfo();
 
             newUser.UserName = insertUsernameText.Text;
-            newUser.Password = insertPasswordText.Text;
             newUser.UserType = insertUserTypeComboBox.Text;
+
+            newUser.Salt = Guid.NewGuid().ToString();
+            string password = insertPasswordText.Text;
+
+            newUser.PasswordHash = Password.ComputeHash(password, newUser.Salt);
+
 
             InsertUser insertUser = new InsertUser(newUser);
             insertUser.Execute();

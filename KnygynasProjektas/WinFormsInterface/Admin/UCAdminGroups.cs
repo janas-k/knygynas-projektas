@@ -69,12 +69,6 @@ namespace KnygynasProjektas
 
             groupUsersDataGridView.DataSource = usersFromTable;
             if (usersFromTable == null) return;
-
-            groupUsersDataGridView.Columns[0].Visible = false;  // ID
-            groupUsersDataGridView.Columns[1].Visible = false;  // password
-            groupUsersDataGridView.Columns[3].Visible = false;  // user type
-
-            groupUsersDataGridView.Columns[2].HeaderText = "Vardas";
         }
 
 

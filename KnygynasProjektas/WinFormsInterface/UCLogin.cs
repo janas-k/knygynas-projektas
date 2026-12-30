@@ -27,7 +27,7 @@ namespace KnygynasProjektas
         {
             string username = usernameText.Text;
             string password = passwordText.Text;
-            string outputMessage = LoginProcess.Check(username, password, DBFile.ConnectionString);
+            string outputMessage = Password.Check(username, password);
 
             switch (outputMessage)
             {
